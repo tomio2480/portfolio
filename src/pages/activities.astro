@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import activitiesData from '../data/activities.yaml';
+
+interface Activity {
+  date: string;
+  type: 'talk' | 'article' | 'media' | 'staff';
+  title: string;
+  event: string;
+  url?: string;
+}
+
+const typeLabels: Record<Activity['type'], string> = {
+  talk: '登壇',
+  article: '執筆',
+  media: '出演・取材',
+  staff: '運営',
+};
+
+const activities = (activitiesData as { activities: Activity[] }).activities;
+---
+
+<Base
+  title="実績"
+  description="tomio2480 の登壇・執筆・出演・運営の実績一覧．"
+>
+  <h1>実績</h1>
+  <p class="note">
+    現在はサンプルデータを表示しています．
+    実データは <code>src/data/activities.yaml</code> へ追記します．
+  </p>
+  <ul>
+    {
+      activities.map((activity) => (
+        <li>
+          <span class="note">{activity.date}</span>
+          ［{typeLabels[activity.type]}］
+          {activity.url ? (
+            <a href={activity.url}>{activity.title}</a>
+          ) : (
+            activity.title
+          )}
+          <span class="note">（{activity.event}）</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,20 @@
+{
+  "name": "tomio2480-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rollup/plugin-yaml": "^4.1.2",
+    "astro": "^7.2.0",
+    "fast-xml-parser": "^5.7.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
+}

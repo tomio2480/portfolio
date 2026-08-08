@@ -1,0 +1,56 @@
+# 外部サービスへのリンク集．GitHub プロフィール README を出典とする．
+categories:
+  - name: SNS
+    items:
+      - label: X
+        url: https://twitter.com/tomio2480
+      - label: Bluesky
+        url: https://bsky.app/profile/tomio2480.bsky.social
+      - label: mixi2
+        url: https://mixi.social/@tomio2480
+      - label: Facebook
+        url: https://www.facebook.com/shota.nishihara.378
+      - label: LinkedIn
+        url: https://linkedin.com/in/tomio2480
+      - label: Eight
+        url: https://8card.net/virtual_cards/XWI41iiB_1Ge_J0TXM7sjQ
+      - label: Togetter
+        url: https://togetter.com/id/tomio2480
+      - label: connpass
+        url: https://connpass.com/user/tomio2480/
+      - label: fortee
+        url: https://fortee.jp/u/tomio2480
+  - name: 発信
+    items:
+      - label: YouTube
+        url: https://youtube.com/@tomio2480
+      - label: Docswell
+        url: https://www.docswell.com/user/tomio2480
+      - label: はてなブログ
+        url: https://tomio2480.hatenablog.com/
+      - label: note
+        url: https://note.com/tomio2480
+      - label: しずかなインターネット
+        url: https://sizu.me/tomio2480
+      - label: 流氷交差点（ポッドキャスト）
+        url: https://listen.style/p/drifticecrossing
+  - name: コミュニティ
+    items:
+      - label: ゆるい勉強会@北海道旭川市
+        url: https://asahikawa.connpass.com/
+      - label: FuraIT@北海道富良野市
+        url: https://furait.connpass.com/
+      - label: Co-KoNPILe@東京都小平市
+        url: https://cokonpile.connpass.com/
+      - label: TechRAMEN
+        url: https://techramenconf.net/
+  - name: その他
+    items:
+      - label: GitHub
+        url: https://github.com/tomio2480
+      - label: GitHub Sponsors
+        url: https://github.com/sponsors/tomio2480
+      - label: NoMaps YouTube プレイリスト
+        url: https://www.youtube.com/playlist?list=PLPTndynQK4dxW5g8icYvkZXCHeod2NzXl
+      - label: Cybozu 時代のブログ
+        url: https://blog.cybozu.io/search?q=%E8%A5%BF%E5%8E%9F

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { fetchFeed, formatDate } from '../lib/feeds';
+
+// ビルド時にフィードを取得する．失敗時は null となりリンク表示へ退避する．
+const feeds = await Promise.all([
+  fetchFeed('はてなブログ', 'https://tomio2480.hatenablog.com/rss'),
+  fetchFeed('note', 'https://note.com/tomio2480/rss'),
+]);
+const feedFallbacks = [
+  { source: 'はてなブログ', url: 'https://tomio2480.hatenablog.com/' },
+  { source: 'note', url: 'https://note.com/tomio2480' },
+];
+---
+
+<Base
+  title="ホーム"
+  description="tomio2480 のポートフォリオ．技術コミュニティでの活動・登壇・執筆の記録と連絡窓口．"
+>
+  <h1>tomio2480 のポートフォリオ</h1>
+  <p>
+    北海道から日本各地の技術コミュニティに足を運び，
+    技術コミュニティの自由な文化を守る活動をしています．
+    このサイトは活動の全体像をまとめた入口です．
+    講演依頼・取材・スカウトなどの連絡は
+    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/contact/`}>問い合わせ</a>
+    からお願いします．
+  </p>
+
+  {/* TODO: 以下の 2 節は仮置きである．本人の言葉での確認・追記が必要． */}
+  <h2>やってきたこと</h2>
+  <ul>
+    <li>技術コミュニティの立ち上げ・運営（旭川・富良野・小平ほか）．</li>
+    <li>カンファレンス TechRAMEN の開催．</li>
+    <li>各地イベントでの登壇とスライド公開．</li>
+    <li>ポッドキャスト「流氷交差点」の配信．</li>
+    <li>ブログ・note などでの執筆．</li>
+  </ul>
+
+  <h2>やっていきたいこと</h2>
+  <ul>
+    <li>地方発の技術コミュニティ文化の継続と発展．</li>
+    <li>（TODO: 本人が追記する）</li>
+  </ul>
+
+  <h2>最新の投稿</h2>
+  {
+    feeds.map((feed, i) =>
+      feed ? (
+        <section aria-label={feed.source}>
+          <h3>{feed.source}</h3>
+          <ul>
+            {feed.items.map((item) => (
+              <li>
+                <a href={item.link}>{item.title}</a>
+                {formatDate(item.pubDate) && (
+                  <span class="note">（{formatDate(item.pubDate)}）</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <p>
+          {feedFallbacks[i]?.source}の最新記事は
+          <a href={feedFallbacks[i]?.url}>こちら</a>
+          を参照してください．
+        </p>
+      ),
+    )
+  }
+</Base>

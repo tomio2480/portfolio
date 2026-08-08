@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Serve built site
+        run: npx --yes serve dist -l 8080 &
+      - name: Wait for server
+        run: npx --yes wait-on http://localhost:8080
+      - name: Run pa11y-ci
+        run: >
+          npx --yes pa11y-ci
+          http://localhost:8080/
+          http://localhost:8080/activities/
+          http://localhost:8080/links/
+          http://localhost:8080/contact/

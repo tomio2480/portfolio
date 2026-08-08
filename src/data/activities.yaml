@@ -1,0 +1,14 @@
+# 実績一覧．新しい順に追記する．
+# type は talk（登壇）・article（執筆）・media（出演・取材）・staff（運営）のいずれか．
+# 以下はサンプルであり，実データへの置き換えが必要である．
+activities:
+  - date: "2026-01-01"
+    type: talk
+    title: "（サンプル）登壇タイトルをここに書く"
+    event: "（サンプル）イベント名"
+    url: "https://example.com/"
+  - date: "2025-12-01"
+    type: article
+    title: "（サンプル）記事タイトルをここに書く"
+    event: "（サンプル）掲載媒体名"
+    url: "https://example.com/"

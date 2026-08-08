@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Google Form 開設後に URL を設定する．手順は docs/contact-form-setup.md を参照．
+const FORM_URL: string | null = null;
+---
+
+<Base
+  title="問い合わせ"
+  description="tomio2480 への講演依頼・取材・スカウトなどの連絡窓口．"
+>
+  <h1>問い合わせ</h1>
+  <p>次のような連絡を受け付けています．</p>
+  <ul>
+    <li>講演・登壇の依頼．</li>
+    <li>取材・出演の依頼．</li>
+    <li>採用・お仕事に関する連絡．</li>
+    <li>コミュニティ活動に関する相談．</li>
+  </ul>
+  {
+    FORM_URL ? (
+      <p>
+        <a href={FORM_URL}>問い合わせフォーム（Google Form）</a>
+        からご連絡ください．
+      </p>
+    ) : (
+      <p>
+        問い合わせフォームは準備中です．当面は
+        <a href="https://twitter.com/tomio2480">X のダイレクトメッセージ</a>
+        か
+        <a href="https://www.facebook.com/shota.nishihara.378">Facebook</a>
+        からご連絡ください．
+      </p>
+    )
+  }
+</Base>
