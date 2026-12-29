@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+
+<Base title="ページが見つかりません" description="ページが見つかりませんでした．" noindex>
+  <h1>ページが見つかりません</h1>
+  <p>
+    移動または削除された可能性があります．<a href={home}>トップページ</a>からお探しください．
+  </p>
+</Base>

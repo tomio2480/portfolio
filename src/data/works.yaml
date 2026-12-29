@@ -1,0 +1,35 @@
+# GitHub Pages で公開している作品の一覧．
+# 新しい作品を公開したら，合う分類へ label・url・description を追記する．
+categories:
+  - name: ゲーム・遊び
+    items:
+      - label: 乾杯条例ガーディアン
+        url: https://tomio2480.github.io/furano-wine-toast-ordinance-compliance-game/
+        description: 富良野市の乾杯条例を題材にしたブラウザゲーム．雪玉を当てて乾杯を守ります．
+      - label: どこに住みどこへ出勤するか決めてあげます
+        url: https://tomio2480.github.io/tomio-relocation-roulette/
+        description: とみおの次の移住先と勤務地を発表するルーレットです．
+  - name: ツール
+    items:
+      - label: PDF Slide Doctor
+        url: https://tomio2480.github.io/pdf-slide-doctor/
+        description: スライド共有サービスでの文字化けや太字崩れのリスクを，公開前に調べる PDF フォント診断ツールです．
+      - label: 旭川バス発車案内
+        url: https://tomio2480.github.io/asahikawa-bus-departure/
+        description: 旭川市内のバスについて，登録した経路の発車時刻・運賃・地図を確かめられます．
+      - label: あなたの北海道は何 %？
+        url: https://tomio2480.github.io/frontend-phpcon-do-2026/
+        description: 選んだ市区町村が，面積・人口・ふるさと納税で全道の何 % を占めるかを可視化します．
+  - name: 学習教材
+    items:
+      - label: 小型 DC モーターの 3D 展開図
+        url: https://tomio2480.github.io/dc-motor-exploded-view/
+        description: 模型用モーターの部品と回るしくみを，3D の展開図で学べます．
+      - label: キルヒホッフの法則 練習問題
+        url: https://tomio2480.github.io/kirchhoffs-law-practice/
+        description: キルヒホッフの法則の練習問題を自動で作ります．
+  - name: 書籍
+    items:
+      - label: 技術系同人誌 正誤表
+        url: https://tomio2480.github.io/errata/
+        description: 頒布した技術系同人誌の正誤表です．

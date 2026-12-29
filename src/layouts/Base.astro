@@ -1,144 +1,61 @@
 ---
+import '../styles/global.css';
+
 interface Props {
-  title: string;
+  title?: string;
   description: string;
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+const siteName = 'tomio2480 ポートフォリオ';
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const nav = [
-  { href: `${base}/`, label: 'ホーム' },
-  { href: `${base}/activities/`, label: '実績' },
-  { href: `${base}/links/`, label: 'リンク集' },
-  { href: `${base}/contact/`, label: '問い合わせ' },
-];
-const currentPath = Astro.url.pathname;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// スクリプトを使わない静的ページなので，読み込み元を自サイトの CSS と画像だけに絞る．
+// 開発サーバーは HMR 用のスクリプトを挿し込むため，本番ビルドに限って出力する．
+const csp = [
+  "default-src 'none'",
+  "style-src 'self'",
+  "img-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
 ---
 
 <!doctype html>
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <title>{title} | tomio2480</title>
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={pageTitle} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content="ja_JP" />
+        </>
+      )
+    }
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
-    <header>
-      <p class="site-name">tomio2480</p>
-      <nav aria-label="サイト内">
-        <ul>
-          {
-            nav.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={currentPath === item.href ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </header>
-    <main id="main">
+    <slot name="header" />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer>
-      <p>
-        © tomio2480 /
-        <a href="https://github.com/tomio2480">GitHub</a>
-      </p>
+      <p>© tomio2480</p>
     </footer>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --color-text: #1a1a1a;
-    --color-bg: #ffffff;
-    --color-link: #0b57d0;
-    --color-border: #d0d0d0;
-    --color-muted: #4d4d4d;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-text: #e8e8e8;
-      --color-bg: #121212;
-      --color-link: #8ab4f8;
-      --color-border: #3a3a3a;
-      --color-muted: #b0b0b0;
-    }
-  }
-  * {
-    box-sizing: border-box;
-  }
-  body {
-    margin: 0 auto;
-    padding: 0 1rem 2rem;
-    max-width: 44rem;
-    font-family: system-ui, sans-serif;
-    line-height: 1.8;
-    color: var(--color-text);
-    background: var(--color-bg);
-  }
-  a {
-    color: var(--color-link);
-  }
-  a:focus-visible {
-    outline: 3px solid var(--color-link);
-    outline-offset: 2px;
-  }
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-  }
-  .skip-link:focus {
-    position: static;
-    display: inline-block;
-    padding: 0.25rem 0.5rem;
-  }
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .site-name {
-    margin: 0;
-    font-weight: 700;
-  }
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  nav a[aria-current='page'] {
-    font-weight: 700;
-    text-decoration: none;
-  }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
-  }
-  h1 {
-    font-size: 1.5rem;
-  }
-  h2 {
-    font-size: 1.2rem;
-    margin-top: 2.5rem;
-  }
-  .note {
-    color: var(--color-muted);
-    font-size: 0.9rem;
-  }
-</style>
