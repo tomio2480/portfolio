@@ -21,7 +21,7 @@ Google Form の回答を Google Apps Script（GAS）で Discord へ転送する�
 | Discord Webhook の作成と URL 取得 | 本人 |
 | Google Form の作成 | 本人 |
 | GAS スクリプトの貼り付けと設定 | 本人（スクリプトは下記を使用） |
-| `contact.astro` への Form URL 設定 | Claude（URL を受領後） |
+| `index.astro` への Form URL 設定 | Claude（URL を受領後） |
 
 ## 手順 1: Discord Webhook の作成
 
@@ -46,41 +46,41 @@ Google Form の回答を Google Apps Script（GAS）で Discord へ転送する�
 1. フォーム編集画面の右上メニューから「スクリプト エディタ」を開く．
 2. 次のスクリプトを貼り付ける．
 
-```javascript
-const DISCORD_CONTENT_LIMIT = 2000;
+   ```javascript
+   const DISCORD_CONTENT_LIMIT = 2000;
 
-function onFormSubmit(e) {
-  const webhookUrl = PropertiesService.getScriptProperties()
-    .getProperty('DISCORD_WEBHOOK_URL');
-  if (!webhookUrl) {
-    throw new Error('DISCORD_WEBHOOK_URL が未設定です');
-  }
-  const lines = e.response.getItemResponses().map(function (r) {
-    return '**' + r.getItem().getTitle() + '**\n' + r.getResponse();
-  });
-  let content = '📮 新しい問い合わせが届きました\n\n' + lines.join('\n\n');
-  if (content.length > DISCORD_CONTENT_LIMIT) {
-    content = content.slice(0, DISCORD_CONTENT_LIMIT - 3) + '...';
-  }
-  UrlFetchApp.fetch(webhookUrl, {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({ content: content }),
-  });
-}
-```
+   function onFormSubmit(e) {
+     const webhookUrl = PropertiesService.getScriptProperties()
+       .getProperty('DISCORD_WEBHOOK_URL');
+     if (!webhookUrl) {
+       throw new Error('DISCORD_WEBHOOK_URL が未設定です');
+     }
+     const lines = e.response.getItemResponses().map(function (r) {
+       return '**' + r.getItem().getTitle() + '**\n' + r.getResponse();
+     });
+     let content = '📮 新しい問い合わせが届きました\n\n' + lines.join('\n\n');
+     if (content.length > DISCORD_CONTENT_LIMIT) {
+       content = content.slice(0, DISCORD_CONTENT_LIMIT - 3) + '...';
+     }
+     UrlFetchApp.fetch(webhookUrl, {
+       method: 'post',
+       contentType: 'application/json',
+       payload: JSON.stringify({ content: content }),
+     });
+   }
+   ```
 
 3. 「プロジェクトの設定」→「スクリプト プロパティ」に
    `DISCORD_WEBHOOK_URL` を追加し，手順 1 の URL を値に設定する．
 4. 「トリガー」→「トリガーを追加」で次を設定する．
    - 実行する関数: `onFormSubmit`．
-   - イベントの種類: 「フォーム送信時」．
+   - イベントの種類は「フォーム送信時」とする．
 5. 初回保存時に Google アカウントの承認を求められるので許可する．
 
 ## 手順 4: サイトへの反映
 
 フォームの公開 URL を Claude へ伝える．
-`src/pages/contact.astro` の `FORM_URL` へ設定し，フォームへの導線を表示する．
+`src/pages/index.astro` の `FORM_URL` へ設定し，フォームへの導線を表示する．
 
 ## 動作確認
 

@@ -52,11 +52,24 @@ describe('parseRss', () => {
     const xml = `<rss><channel><item><title>no link</title></item></channel></rss>`;
     expect(parseRss(xml)).toEqual([]);
   });
+
+  it.each(['javascript:alert(1)', 'data:text/html,x', 'http://example.com/', '/entry/1'])(
+    'https の絶対 URL でないリンク %s は除外する',
+    (link) => {
+      const xml = `<rss><channel><item><title>t</title><link>${link}</link></item></channel></rss>`;
+      expect(parseRss(xml)).toEqual([]);
+    },
+  );
 });
 
 describe('formatDate', () => {
   it('RFC 822 形式を YYYY-MM-DD へ整形する', () => {
     expect(formatDate('Mon, 04 Aug 2025 12:00:00 +0900')).toBe('2025-08-04');
+  });
+
+  it('日本時間の日付で整形する', () => {
+    expect(formatDate('Mon, 04 Aug 2025 08:00:00 +0900')).toBe('2025-08-04');
+    expect(formatDate('Sun, 03 Aug 2025 23:00:00 GMT')).toBe('2025-08-04');
   });
 
   it('解釈できない文字列は null を返す', () => {
