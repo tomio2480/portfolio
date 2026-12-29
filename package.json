@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@rollup/plugin-yaml": "^4.1.2",
+    "@rollup/plugin-yaml": "^5.1.0",
     "astro": "^7.2.0",
     "fast-xml-parser": "^5.7.0"
   },
