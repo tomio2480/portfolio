@@ -12,6 +12,7 @@
 - 開発
 - 公開と独自ドメイン
 - 問い合わせフォーム
+- ライセンス
 
 ## 役割分担
 
@@ -60,3 +61,7 @@ npm run dev
 
 Google Form の回答を Discord へ転送する構成とする．
 設定手順は [問い合わせフォーム設定手順](docs/contact-form-setup.md) を参照する．
+
+## ライセンス
+
+[MIT License](LICENSE) で公開する．
