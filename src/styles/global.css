@@ -105,8 +105,7 @@ nav a,
 .described li {
   padding: 0.5rem 0;
 }
-.described a,
-.posts a {
+.described a {
   display: inline-block;
 }
 .described a {
@@ -115,14 +114,43 @@ nav a,
 .described p {
   margin: 0;
 }
-.posts li {
-  padding: 0.375rem 0;
+.cards {
+  display: grid;
+  /* 6 件が余りなく並ぶよう，2 列か 3 列にする．minmax の 0 は長い題名で列が広がるのを防ぐ． */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 0.75rem;
 }
-.posts time {
+@media (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cards a {
   display: block;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 252;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+}
+.cards time {
+  display: block;
+  margin-top: 0.25rem;
   color: var(--color-muted);
   font-size: 0.875rem;
   line-height: 1.4;
+}
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 footer {

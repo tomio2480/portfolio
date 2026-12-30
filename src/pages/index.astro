@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import LinkCategories from '../components/LinkCategories.astro';
+import PostCards from '../components/PostCards.astro';
 import linksData from '../data/links.yaml';
 import worksData from '../data/works.yaml';
-import { fetchFeed, formatDate } from '../lib/feeds';
+import { loadPosts } from '../lib/posts';
 
 type Categories = {
   categories: { name: string; items: { label: string; url: string; description?: string }[] }[];
@@ -14,21 +15,8 @@ const { categories: links } = linksData as Categories;
 // Google Form 開設後に URL を設定する．手順は docs/contact-form-setup.md を参照．
 const FORM_URL: string | null = null;
 
-// ビルド時に取得する．失敗したフィードは null となり，リンク表示へ退避する．
-const feedSources = [
-  {
-    source: 'はてなブログ',
-    home: 'https://tomio2480.hatenablog.com/',
-    rss: 'https://tomio2480.hatenablog.com/rss',
-  },
-  { source: 'note', home: 'https://note.com/tomio2480', rss: 'https://note.com/tomio2480/rss' },
-];
-const feeds = await Promise.all(
-  feedSources.map(async (feed) => ({
-    ...feed,
-    items: (await fetchFeed(feed.source, feed.rss))?.items ?? [],
-  })),
-);
+// ビルド時に取得する．失敗したサービスは記事が空となり，記事一覧へのリンクだけを出す．
+const postSources = await loadPosts();
 
 const sections = [
   { id: 'works', label: '作品' },
@@ -67,30 +55,7 @@ const sections = [
   <LinkCategories categories={links} />
 
   <h2 id="posts">最新の投稿</h2>
-  {
-    feeds.map((feed) => (
-      <>
-        <h3>{feed.source}</h3>
-        {feed.items.length > 0 ? (
-          <ul class="posts" role="list">
-            {feed.items.map((item) => {
-              const date = formatDate(item.pubDate);
-              return (
-                <li>
-                  {date && <time datetime={date}>{date}</time>}
-                  <a href={item.link}>{item.title}</a>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p>
-            <a href={feed.home}>{feed.source}の記事一覧</a>をご覧ください．
-          </p>
-        )}
-      </>
-    ))
-  }
+  {postSources.map((postSource) => <PostCards {...postSource} />)}
 
   <h2 id="contact">連絡先</h2>
   {

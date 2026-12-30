@@ -25,6 +25,8 @@
 - `src/pages/` : トップページと 404 ページ．`_` で始まるファイルは公開されない．
 - `src/data/` : 作品・リンク集・実績の構造化データ（YAML）．
 - `src/lib/feeds.ts` : RSS フィードのビルド時取得．
+- `src/lib/posts.ts` : 最新の投稿の取得元と記事一覧の URL．
+- `src/lib/thumbnails.ts` : 記事画像の取得と縮小．
 - `docs/spec/` : 要求・要件文書．
 - `.github/workflows/` : GitHub Pages デプロイと日次再ビルド．
 
