@@ -24,6 +24,7 @@
 
 - `src/pages/` : トップページと 404 ページ．`_` で始まるファイルは公開されない．
 - `src/data/` : 作品・リンク集・実績の構造化データ（YAML）．
+- `src/lib/site.ts` : タイトルバーと見出しで共有するサイトの題名．
 - `src/lib/feeds.ts` : RSS フィードのビルド時取得．
 - `src/lib/posts.ts` : 最新の投稿の取得元と記事一覧の URL．
 - `src/lib/works.ts` : 作品の一覧と，各ページの OGP 画像の組み合わせ．
@@ -31,6 +32,7 @@
 - `src/lib/thumbnails.ts` : 作品と記事の画像の取得と縮小．
 - `public/og-image.png` : 本サイトの OGP 画像（1200×630）．正方形に切られても題名が残る配置にする．
 - `public/og-image-x.png` : X 用の OGP 画像（1200×600）．
+- `public/favicon.svg` : `tomio2480` のアイコンを 10×10 マスの SVG に描き起こした画像．favicon と見出しに使う．
 - `docs/spec/` : 要求・要件文書．
 - `.github/workflows/` : GitHub Pages デプロイと日次再ビルド．
 
