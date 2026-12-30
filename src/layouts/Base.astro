@@ -12,6 +12,10 @@ const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}/og-image.png`, Astro.site);
+// X は 2:1 で表示する．og-image.png は正方形に切られる場面に備えて中央へ寄せてあるため，別の画像を渡す．
+const xImage = new URL(`${base}/og-image-x.png`, Astro.site);
+const ogImageAlt =
+  '「tomio2480」の題名とアイコン，沖縄から北海道までの各地で PC を囲む人たちを線で結んだ日本地図のイラスト';
 
 // スクリプトを使わない静的ページなので，読み込み元を自サイトの CSS と画像だけに絞る．
 // 開発サーバーは HMR 用のスクリプトを挿し込むため，本番ビルドに限って出力する．
@@ -47,11 +51,10 @@ const csp = [
           <meta property="og:image" content={ogImage} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
-          <meta
-            property="og:image:alt"
-            content="「tomio2480」の題名と，技術コミュニティでの活動を伝える自己紹介文"
-          />
+          <meta property="og:image:alt" content={ogImageAlt} />
           <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:image" content={xImage} />
+          <meta name="twitter:image:alt" content={ogImageAlt} />
         </>
       )
     }

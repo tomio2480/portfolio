@@ -29,7 +29,8 @@
 - `src/lib/works.ts` : 作品の一覧と，各ページの OGP 画像の組み合わせ．
 - `src/lib/ogp.ts` : 作品のページからの `og:image` の読み取り．
 - `src/lib/thumbnails.ts` : 作品と記事の画像の取得と縮小．
-- `public/og-image.png` : 本サイトの OGP 画像（1200×630）．
+- `public/og-image.png` : 本サイトの OGP 画像（1200×630）．正方形に切られても題名が残る配置にする．
+- `public/og-image-x.png` : X 用の OGP 画像（1200×600）．
 - `docs/spec/` : 要求・要件文書．
 - `.github/workflows/` : GitHub Pages デプロイと日次再ビルド．
 
