@@ -1,0 +1,40 @@
+---
+import { THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH } from '../lib/thumbnails';
+import type { WorkCategory } from '../lib/works';
+
+interface Props {
+  categories: WorkCategory[];
+}
+const { categories } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+{
+  categories.map(({ name, items }) => (
+    <>
+      <h3>{name}</h3>
+      <ul class="works" role="list">
+        {items.map(({ label, url, description, thumbnail }) => (
+          <li>
+            {thumbnail ? (
+              <img
+                class="thumbnail"
+                src={`${base}/thumbnails/${thumbnail.name}.webp`}
+                alt=""
+                width={THUMBNAIL_WIDTH}
+                height={THUMBNAIL_HEIGHT}
+                loading="lazy"
+              />
+            ) : (
+              <span class="thumbnail" />
+            )}
+            <div>
+              <a href={url}>{label}</a>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))
+}

@@ -2,7 +2,6 @@
 interface LinkItem {
   label: string;
   url: string;
-  description?: string;
 }
 interface Props {
   categories: { name: string; items: LinkItem[] }[];
@@ -11,20 +10,16 @@ const { categories } = Astro.props;
 ---
 
 {
-  categories.map((category) => {
-    const described = category.items.some((item) => item.description);
-    return (
-      <>
-        <h3>{category.name}</h3>
-        <ul class={described ? 'described' : 'compact'} role="list">
-          {category.items.map((item) => (
-            <li>
-              <a href={item.url}>{item.label}</a>
-              {item.description && <p>{item.description}</p>}
-            </li>
-          ))}
-        </ul>
-      </>
-    );
-  })
+  categories.map((category) => (
+    <>
+      <h3>{category.name}</h3>
+      <ul class="compact" role="list">
+        {category.items.map((item) => (
+          <li>
+            <a href={item.url}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))
 }
