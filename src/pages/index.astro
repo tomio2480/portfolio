@@ -5,12 +5,14 @@ import PostCards from '../components/PostCards.astro';
 import WorkCategories from '../components/WorkCategories.astro';
 import linksData from '../data/links.yaml';
 import { loadPosts } from '../lib/posts';
+import { SITE_NAME } from '../lib/site';
 import { loadWorks } from '../lib/works';
 
 type Categories = {
   categories: { name: string; items: { label: string; url: string }[] }[];
 };
 const { categories: links } = linksData as Categories;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Google Form 開設後に URL を設定する．手順は docs/contact-form-setup.md を参照．
 const FORM_URL: string | null = null;
@@ -31,7 +33,10 @@ const sections = [
   description="tomio2480 のポートフォリオ．公開しているゲーム・ツール・教材と，SNS・発信・コミュニティへのリンクをまとめています．"
 >
   <header slot="header">
-    <h1>tomio2480</h1>
+    <h1 class="site-title">
+      <img src={`${base}/favicon.svg`} alt="" width="60" height="60" />
+      {SITE_NAME}
+    </h1>
     <p>
       北海道から日本各地の技術コミュニティに足を運び，技術コミュニティの自由な文化を守ります．
     </p>
