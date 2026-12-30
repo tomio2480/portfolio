@@ -36,14 +36,18 @@ categories:
         url: https://listen.style/p/drifticecrossing
   - name: コミュニティ
     items:
+      - label: TechRAMEN
+        url: https://techramenconf.net/
       - label: ゆるい勉強会@北海道旭川市
         url: https://asahikawa.connpass.com/
       - label: FuraIT@北海道富良野市
         url: https://furait.connpass.com/
       - label: Co-KoNPILe@東京都小平市
         url: https://cokonpile.connpass.com/
-      - label: TechRAMEN
-        url: https://techramenconf.net/
+      - label: えびてく@北海道江別市
+        url: https://ebitech.connpass.com/
+      - label: Okhotsk DEW Community@北海道オホーツク管内
+        url: https://okhotsk-it.connpass.com/
   - name: その他
     items:
       - label: GitHub
