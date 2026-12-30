@@ -102,18 +102,37 @@ nav a,
   align-items: center;
   min-height: 2.75rem;
 }
-.described li {
-  padding: 0.5rem 0;
+.works li {
+  position: relative;
+  display: grid;
+  gap: 0 1rem;
+  padding: 0.75rem 0;
 }
-.described a {
-  display: inline-block;
+@media (min-width: 40rem) {
+  .works li {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: center;
+  }
 }
-.described a {
+/* 縦に並ぶ幅では，画像のない枠が大きな空白になるため出さない． */
+@media (max-width: 39.99rem) {
+  .works span.thumbnail {
+    display: none;
+  }
+}
+.works a {
   font-weight: 700;
 }
-.described p {
+/* 画像や説明を押しても移動できるよう，リンクの範囲を項目全体へ広げる． */
+.works a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.works p {
   margin: 0;
 }
+
 .cards {
   display: grid;
   /* 6 件が余りなく並ぶよう，2 列か 3 列にする．minmax の 0 は長い題名で列が広がるのを防ぐ． */

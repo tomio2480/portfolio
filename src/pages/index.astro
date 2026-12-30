@@ -2,21 +2,22 @@
 import Base from '../layouts/Base.astro';
 import LinkCategories from '../components/LinkCategories.astro';
 import PostCards from '../components/PostCards.astro';
+import WorkCategories from '../components/WorkCategories.astro';
 import linksData from '../data/links.yaml';
-import worksData from '../data/works.yaml';
 import { loadPosts } from '../lib/posts';
+import { loadWorks } from '../lib/works';
 
 type Categories = {
-  categories: { name: string; items: { label: string; url: string; description?: string }[] }[];
+  categories: { name: string; items: { label: string; url: string }[] }[];
 };
-const { categories: works } = worksData as Categories;
 const { categories: links } = linksData as Categories;
 
 // Google Form 開設後に URL を設定する．手順は docs/contact-form-setup.md を参照．
 const FORM_URL: string | null = null;
 
 // ビルド時に取得する．失敗したサービスは記事が空となり，記事一覧へのリンクだけを出す．
-const postSources = await loadPosts();
+// 作品は，画像を取得できなくても題名と説明を出す．
+const [works, postSources] = await Promise.all([loadWorks(), loadPosts()]);
 
 const sections = [
   { id: 'works', label: '作品' },
@@ -49,7 +50,7 @@ const sections = [
 
   <h2 id="works">作品</h2>
   <p>ブラウザですぐに使えるものをまとめています．</p>
-  <LinkCategories categories={works} />
+  <WorkCategories categories={works} />
 
   <h2 id="links">SNS・リンク</h2>
   <LinkCategories categories={links} />

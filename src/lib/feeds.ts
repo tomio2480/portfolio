@@ -17,8 +17,8 @@ const FETCH_TIMEOUT_MS = 10_000;
 
 const DATE_FORMAT = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' });
 
-/** 外部フィードの値をそのまま href へ出さないため，https の絶対 URL だけを通す． */
-function isHttpsUrl(value: string): boolean {
+/** 外部から取得した値をそのまま使わないため，https の絶対 URL だけを通す． */
+export function isHttpsUrl(value: string): boolean {
   return URL.canParse(value) && new URL(value).protocol === 'https:';
 }
 

@@ -26,7 +26,10 @@
 - `src/data/` : 作品・リンク集・実績の構造化データ（YAML）．
 - `src/lib/feeds.ts` : RSS フィードのビルド時取得．
 - `src/lib/posts.ts` : 最新の投稿の取得元と記事一覧の URL．
-- `src/lib/thumbnails.ts` : 記事画像の取得と縮小．
+- `src/lib/works.ts` : 作品の一覧と，各ページの OGP 画像の組み合わせ．
+- `src/lib/ogp.ts` : 作品のページからの `og:image` の読み取り．
+- `src/lib/thumbnails.ts` : 作品と記事の画像の取得と縮小．
+- `public/og-image.png` : 本サイトの OGP 画像（1200×630）．
 - `docs/spec/` : 要求・要件文書．
 - `.github/workflows/` : GitHub Pages デプロイと日次再ビルド．
 
@@ -34,6 +37,8 @@
 
 作品は `src/data/works.yaml`，リンクは `src/data/links.yaml` へ追記する．
 GitHub Pages で新しい作品を公開しても自動では載らない．
+作品の画像は，そのページの `og:image` をビルド時に取得して表示する．
+差し替えるときは作品側の OGP を直す．次の再ビルドで反映される．
 実績ページは未公開である．データを確定した後，`_activities.astro` の `_` を外して公開する．
 
 ## 開発
