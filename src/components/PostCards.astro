@@ -1,0 +1,45 @@
+---
+import { formatDate } from '../lib/feeds';
+import type { PostSource } from '../lib/posts';
+import { THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH } from '../lib/thumbnails';
+
+type Props = PostSource;
+const { source, archive, posts } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<h3>{source}</h3>
+{
+  posts.length > 0 ? (
+    <ul class="cards" role="list">
+      {posts.map(({ title, link, pubDate, thumbnail }) => {
+        const date = formatDate(pubDate);
+        return (
+          <li>
+            <a href={link}>
+              {thumbnail ? (
+                <img
+                  class="thumbnail"
+                  src={`${base}/thumbnails/${thumbnail.name}.webp`}
+                  alt=""
+                  width={THUMBNAIL_WIDTH}
+                  height={THUMBNAIL_HEIGHT}
+                  loading="lazy"
+                />
+              ) : (
+                <span class="thumbnail" />
+              )}
+              <span>{title}</span>
+            </a>
+            {date && <time datetime={date}>{date}</time>}
+          </li>
+        );
+      })}
+    </ul>
+  ) : (
+    <p>最新の記事を表示できませんでした．記事一覧をご覧ください．</p>
+  )
+}
+<p class="more">
+  <a href={archive}>記事をもっと見る（{source}）</a>
+</p>

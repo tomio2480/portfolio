@@ -4,6 +4,7 @@ export interface FeedItem {
   title: string;
   link: string;
   pubDate: string | null;
+  image: string | null;
 }
 
 export interface FeedResult {
@@ -21,6 +22,15 @@ function isHttpsUrl(value: string): boolean {
   return URL.canParse(value) && new URL(value).protocol === 'https:';
 }
 
+/** 記事の代表画像．はてなブログは enclosure，note は media:thumbnail に入れて配信する． */
+function findImage(item: Record<string, any>): string | null {
+  const enclosure = item.enclosure;
+  const candidate = enclosure?.['@_type']?.startsWith('image/')
+    ? enclosure['@_url']
+    : item['media:thumbnail'];
+  return typeof candidate === 'string' && isHttpsUrl(candidate) ? candidate : null;
+}
+
 /** RSS 2.0 の XML 文字列から記事一覧を取り出す． */
 export function parseRss(xml: string): FeedItem[] {
   const parser = new XMLParser({ ignoreAttributes: false });
@@ -34,6 +44,7 @@ export function parseRss(xml: string): FeedItem[] {
       title: String(item.title),
       link: String(item.link),
       pubDate: item.pubDate != null ? String(item.pubDate) : null,
+      image: findImage(item),
     }))
     .filter((item) => isHttpsUrl(item.link));
 }
@@ -53,7 +64,7 @@ export function formatDate(pubDate: string | null): string | null {
 export async function fetchFeed(
   source: string,
   url: string,
-  maxItems = 5,
+  maxItems = 6,
 ): Promise<FeedResult | null> {
   try {
     const response = await fetch(url, {

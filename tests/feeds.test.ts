@@ -36,6 +36,7 @@ describe('parseRss', () => {
       title: '記事その 1',
       link: 'https://example.com/entry/1',
       pubDate: 'Mon, 04 Aug 2025 12:00:00 +0900',
+      image: null,
     });
     expect(items[1]?.pubDate).toBeNull();
   });
@@ -60,6 +61,35 @@ describe('parseRss', () => {
       expect(parseRss(xml)).toEqual([]);
     },
   );
+});
+
+describe('parseRss の記事画像', () => {
+  const parseImage = (tag: string) =>
+    parseRss(
+      `<rss><channel><item><title>t</title><link>https://example.com/1</link>${tag}</item></channel></rss>`,
+    )[0]?.image;
+
+  it('はてなブログ形式（enclosure の url 属性）から取り出す', () => {
+    expect(
+      parseImage('<enclosure url="https://example.com/a.png" type="image/png" length="0" />'),
+    ).toBe('https://example.com/a.png');
+  });
+
+  it('note 形式（media:thumbnail の本文）から取り出す', () => {
+    expect(
+      parseImage('<media:thumbnail>https://example.com/a.png?width=800</media:thumbnail>'),
+    ).toBe('https://example.com/a.png?width=800');
+  });
+
+  it('画像でない enclosure は使わない', () => {
+    expect(
+      parseImage('<enclosure url="https://example.com/a.mp3" type="audio/mpeg" length="0" />'),
+    ).toBeNull();
+  });
+
+  it('https でない画像は使わず，記事は残す', () => {
+    expect(parseImage('<media:thumbnail>http://example.com/a.png</media:thumbnail>')).toBeNull();
+  });
 });
 
 describe('formatDate', () => {
