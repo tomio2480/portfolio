@@ -48,6 +48,12 @@ categories:
         url: https://ebitech.connpass.com/
       - label: Okhotsk DEW Community@北海道オホーツク管内
         url: https://okhotsk-it.connpass.com/
+  - name: 習慣
+    items:
+      - label: テックブログ一気読み選手権
+        url: https://blogreading.connpass.com/
+      - label: 力強くアウトプットする日
+        url: https://forceoutput.connpass.com/
   - name: その他
     items:
       - label: GitHub
