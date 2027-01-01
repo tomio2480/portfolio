@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createThumbnail,
+  renderThumbnail,
   THUMBNAIL_HEIGHT,
   THUMBNAIL_WIDTH,
   thumbnailName,
@@ -32,6 +33,35 @@ describe('createThumbnail', () => {
     expect(metadata.format).toBe('webp');
     expect([metadata.width, metadata.height]).toEqual([THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT]);
     expect(thumbnail!.name).toBe(thumbnailName(URL_A));
+  });
+
+  it('contain では画像を切らずに収め，余白と透明な部分を白にする', async () => {
+    const source = await sharp({
+      create: { width: 500, height: 500, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+    })
+      .composite([
+        {
+          input: { create: { width: 500, height: 20, channels: 3, background: '#ff0000' } },
+          gravity: 'north',
+        },
+      ])
+      .png()
+      .toBuffer();
+
+    const rendered = await renderThumbnail(source, 'contain');
+
+    const { data, info } = await sharp(rendered).raw().toBuffer({ resolveWithObject: true });
+    expect([info.width, info.height]).toEqual([THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT]);
+    expect(info.channels).toBe(3);
+    const pixel = (x: number, y: number) => {
+      const start = (y * info.width + x) * info.channels;
+      return [...data.subarray(start, start + 3)];
+    };
+    const isWhite = (rgb: number[]) => rgb.every((value) => value > 245);
+    const [red, green] = pixel(THUMBNAIL_WIDTH / 2, 4);
+    expect(red! > 200 && green! < 80).toBe(true);
+    expect(isWhite(pixel(4, THUMBNAIL_HEIGHT / 2))).toBe(true);
+    expect(isWhite(pixel(THUMBNAIL_WIDTH / 2, THUMBNAIL_HEIGHT / 2))).toBe(true);
   });
 
   it.each([

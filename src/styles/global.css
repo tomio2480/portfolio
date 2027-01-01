@@ -172,6 +172,13 @@ nav a,
   border: 1px solid var(--color-border);
   border-radius: 0.25rem;
 }
+/* 画像のないリンクは，枠の中へ名前を入れてタイルの並びをそろえる． */
+.name-tile {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  text-align: center;
+}
 .cards time {
   display: block;
   margin-top: 0.25rem;

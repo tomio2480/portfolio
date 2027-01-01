@@ -35,8 +35,12 @@ categories:
       - label: 流氷交差点（ポッドキャスト）
         url: https://listen.style/p/drifticecrossing
   - name: コミュニティ
+    # タイルで並べる．画像は src/assets/logos/ に置き，logo にファイル名を書く．
+    # ogp: true はリンク先の og:image を使う．connpass は自動アクセスを禁じているため指定しない．
+    tiles: true
     items:
       - label: TechRAMEN
+        ogp: true
         url: https://techramenconf.net/
       - label: ゆるい勉強会@北海道旭川市
         url: https://asahikawa.connpass.com/
