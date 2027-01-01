@@ -1,25 +1,51 @@
 ---
-interface LinkItem {
-  label: string;
-  url: string;
-}
+import type { LinkCategory } from '../lib/links';
+import { THUMBNAIL_HEIGHT, THUMBNAIL_WIDTH } from '../lib/thumbnails';
+
 interface Props {
-  categories: { name: string; items: LinkItem[] }[];
+  categories: LinkCategory[];
 }
 const { categories } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 {
-  categories.map((category) => (
+  categories.map(({ name, tiles, items }) => (
     <>
-      <h3>{category.name}</h3>
-      <ul class="compact" role="list">
-        {category.items.map((item) => (
-          <li>
-            <a href={item.url}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
+      <h3>{name}</h3>
+      {tiles ? (
+        <ul class="cards" role="list">
+          {items.map(({ label, url, thumbnail }) => (
+            <li>
+              <a href={url}>
+                {thumbnail ? (
+                  <>
+                    <img
+                      class="thumbnail"
+                      src={`${base}/thumbnails/${thumbnail.name}.webp`}
+                      alt=""
+                      width={THUMBNAIL_WIDTH}
+                      height={THUMBNAIL_HEIGHT}
+                      loading="lazy"
+                    />
+                    <span>{label}</span>
+                  </>
+                ) : (
+                  <span class="thumbnail name-tile">{label}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul class="compact" role="list">
+          {items.map(({ label, url }) => (
+            <li>
+              <a href={url}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   ))
 }
